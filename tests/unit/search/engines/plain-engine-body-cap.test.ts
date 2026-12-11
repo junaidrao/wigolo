@@ -14,6 +14,7 @@ import { ArxivEngine } from '../../../../src/search/engines/arxiv.js';
 import { BraveEngine } from '../../../../src/search/engines/brave.js';
 import { BraveImageEngine } from '../../../../src/search/engines/brave-image.js';
 import { CratesIoEngine } from '../../../../src/search/engines/crates-io.js';
+import { NpmRegistryEngine } from '../../../../src/search/engines/npm-registry.js';
 import { DblpEngine } from '../../../../src/search/engines/dblp.js';
 import { DdgImageEngine } from '../../../../src/search/engines/ddg-image.js';
 import { GithubCodeEngine } from '../../../../src/search/engines/github-code.js';
@@ -56,6 +57,8 @@ const CASES: Case[] = [
     page: json({ pad: PAD, results: [{ title: TITLE, url: LINK, source: 'example.org', properties: { url: `${LINK}.png` } }] }) },
   { name: 'crates-io', make: () => new CratesIoEngine(), contentType: 'application/json',
     page: json({ pad: PAD, crates: [{ name: TITLE, description: 's', downloads: 1, max_version: '1.0.0' }] }) },
+  { name: 'npm-registry', make: () => new NpmRegistryEngine(), contentType: 'application/json',
+    page: json({ pad: PAD, objects: [{ package: { name: TITLE, version: '1.0.0', description: 's' } }] }) },
   { name: 'dblp', make: () => new DblpEngine(), contentType: 'application/json',
     page: json({ pad: PAD, result: { hits: { hit: [{ info: { title: TITLE, ee: LINK, venue: 'V', year: '2024' } }] } } }) },
   { name: 'github-code', make: () => new GithubCodeEngine(), contentType: 'application/json',
